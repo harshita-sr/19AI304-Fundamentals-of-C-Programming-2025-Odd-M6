@@ -33,7 +33,35 @@ To develop a C program using the static storage class in a function with a param
 ### Step 8:
   Stop
 # Program:
+
+#include <stdio.h>
+
+void display(int n)
+{
+    static float x = 100.25;
+
+    x = x + 1.0;
+    printf("%.2f ", x);
+
+    x = x + 99.25;
+}
+
+int main()
+{
+    int n;
+    scanf("%d", &n);
+
+    for(int i = 0; i < n; i++)
+    {
+        display(i);
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="476" height="110" alt="image" src="https://github.com/user-attachments/assets/eecbcfd3-e807-4aeb-91b7-b5f03474f510" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -79,7 +107,83 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+
+#include <stdio.h>
+
+int add(int a, int b)
+{
+    return a + b;
+}
+
+int sub(int a, int b)
+{
+    return a - b;
+}
+
+int mul(int a, int b)
+{
+    return a * b;
+}
+
+int divi(int a, int b)
+{
+    return a / b;
+}
+
+int main()
+{
+    int a, b, ch;
+    int (*fp)(int, int);
+
+    scanf("%d %d", &a, &b);
+
+    printf("1.Addition\n");
+    printf("2.Subtraction\n");
+    printf("3.Multiplication\n");
+    printf("4.Division\n");
+
+    scanf("%d", &ch);
+
+    switch(ch)
+    {
+        case 1:
+            fp = add;
+            printf("Result = %d", fp(a, b));
+            break;
+
+        case 2:
+            fp = sub;
+            printf("Result = %d", fp(a, b));
+            break;
+
+        case 3:
+            fp = mul;
+            printf("Result = %d", fp(a, b));
+            break;
+
+        case 4:
+            if(b == 0)
+            {
+                printf("Division by zero is not possible");
+            }
+            else
+            {
+                fp = divi;
+                printf("Result = %d", fp(a, b));
+            }
+            break;
+
+        default:
+            printf("Invalid choice");
+    }
+
+    return 0;
+}
+
 # Output:
+
+<img width="251" height="277" alt="image" src="https://github.com/user-attachments/assets/7ebd2cef-cad0-4627-99f0-afb9f6d8c3e4" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -123,7 +227,52 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+
+#include <stdio.h>
+
+struct employee
+{
+    int empno;
+    char name[50];
+    float salary;
+};
+
+int main()
+{
+    int n;
+    scanf("%d", &n);
+
+    struct employee e[n];
+    float max = 0;
+
+    for(int i = 0; i < n; i++)
+    {
+        scanf("%d", &e[i].empno);
+        scanf("%s", e[i].name);
+        scanf("%f", &e[i].salary);
+
+        if(e[i].salary > max)
+        {
+            max = e[i].salary;
+        }
+    }
+
+    printf("Employee(s) with highest salary:\n");
+
+    for(int i = 0; i < n; i++)
+    {
+        if(e[i].salary == max)
+        {
+            printf("%d %s %.2f\n", e[i].empno, e[i].name, e[i].salary);
+        }
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="477" height="427" alt="image" src="https://github.com/user-attachments/assets/eb42599e-bfa3-4d0e-8b8d-5f6eb71fe323" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -166,7 +315,44 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9:
   Stop
 # Program:
+
+#include <stdio.h>
+
+struct date
+{
+    int day, month, year;
+};
+
+void calculateAge(struct date *dob, struct date *current)
+{
+    int age;
+
+    age = current->year - dob->year;
+
+    if(current->month < dob->month ||
+      (current->month == dob->month && current->day < dob->day))
+    {
+        age--;
+    }
+
+    printf("Present age = %d", age);
+}
+
+int main()
+{
+    struct date dob, current;
+
+    scanf("%d %d %d", &dob.day, &dob.month, &dob.year);
+    scanf("%d %d %d", &current.day, &current.month, &current.year);
+
+    calculateAge(&dob, &current);
+
+    return 0;
+}
+
 # Output:
+<img width="245" height="115" alt="image" src="https://github.com/user-attachments/assets/785bd129-d502-4ab6-86f6-d3c466ea20b5" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -202,7 +388,30 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+union data
+{
+    int num;
+};
+
+int main()
+{
+    union data u;
+    union data *ptr;
+
+    ptr = &u;
+
+    scanf("%d", &ptr->num);
+
+    printf("Integer value = %d\n", ptr->num);
+    printf("Character value = %c\n", (char)ptr->num);
+
+    return 0;
+}
 # Output:
+<img width="257" height="172" alt="image" src="https://github.com/user-attachments/assets/32ac8608-fcc8-410a-b6d4-95c102d96708" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
